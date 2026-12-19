@@ -1,0 +1,151 @@
+/* ============ الهوية: كل الألوان مشتقة من كحلي الشعار ============ */
+@font-face{font-family:Baloo;src:url(../fonts/baloo-arabic.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Baloo;src:url(../fonts/baloo-latin.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Rubik;src:url(../fonts/rubik-arabic.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Rubik;src:url(../fonts/rubik-latin.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+:root{
+  color-scheme:light;
+  --navy:#242553;      /* لون الشعار */
+  --navy-soft:#4a4c86; /* نص ثانوي */
+  --lilac:#c9cbe8;     /* نص ثانوي على الكحلي */
+  --mist:#ecedf8;      /* خلفية فاتحة */
+  --white:#fff;
+  --head:Baloo,Rubik,system-ui,sans-serif;
+  --body:Rubik,system-ui,sans-serif;
+  --gutter:clamp(20px,5vw,64px);
+  --band:clamp(64px,9vw,120px);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--white);color:var(--navy);font:400 17px/1.8 var(--body);overflow-x:clip}
+:lang(en) body,body:lang(en){line-height:1.65}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+h1,h2{font-family:var(--head);font-weight:700;line-height:1.25;text-wrap:balance}
+h2{font-size:clamp(30px,4.2vw,46px)}
+h3{font-family:var(--head);font-weight:700;font-size:23px;line-height:1.4}
+:focus-visible{outline:3px solid var(--navy-soft);outline-offset:3px;border-radius:8px}
+.navy :focus-visible{outline-color:var(--white)}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:var(--gutter)}
+.band{padding-block:var(--band)}
+.navy{background:var(--navy);color:var(--white)}
+.mist{background:var(--mist)}
+.skip{position:absolute;inset-inline-start:16px;top:-80px;background:var(--navy);color:#fff;padding:8px 18px;border-radius:99px;z-index:20}
+.skip:focus{top:12px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:8px 28px;border-radius:99px;background:var(--navy);color:#fff;font-weight:500;text-decoration:none;border:2px solid var(--navy)}
+.btn:hover{background:var(--navy-soft);border-color:var(--navy-soft)}
+.btn.line{background:none;color:var(--navy)}
+.btn.line:hover{background:var(--mist);border-color:var(--navy)}
+
+/* ---------- الترويسة ---------- */
+.top{position:sticky;top:0;background:var(--white);z-index:10}
+.top .wrap{display:flex;align-items:center;gap:28px;min-height:76px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg:first-child{height:44px;width:auto}
+.brand svg:last-child{height:15px;width:auto}
+.nav{display:flex;gap:26px;margin-inline-start:auto}
+.nav a{text-decoration:none;padding-block:10px}
+.nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+.lang{min-height:44px;padding:4px 20px}
+.menu{display:none;width:48px;height:48px;border:0;border-radius:50%;background:var(--mist);color:var(--navy);cursor:pointer;place-items:center}
+
+/* ---------- الواجهة: الشعار يحتضن صورة الفريق ---------- */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;gap:clamp(24px,4vw,64px);padding-block:clamp(20px,3vw,44px) clamp(48px,6vw,88px)}
+.hero h1{font-size:clamp(36px,4.6vw,60px);line-height:1.22}
+.hero p{margin-block:20px 30px;font-size:19px;max-width:32em}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.hero svg{width:100%;height:auto}
+
+/* ---------- عن الفريق ---------- */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,5vw,80px)}
+.prose{display:grid;gap:18px;max-width:40em}
+.facts{display:grid;gap:22px;margin-top:30px}
+.facts dt{font:800 clamp(52px,6vw,76px)/1.1 var(--head)}
+.facts dd{color:var(--navy-soft)}
+.group{margin-top:clamp(40px,5vw,72px)}
+.group img{width:100%;height:auto;border-radius:clamp(28px,5vw,64px)}
+
+/* ---------- الرؤية والرسالة ---------- */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,6vw,96px)}
+.two p{margin-top:18px;font-size:18px;color:#e4e5f5}
+.next{margin-top:clamp(44px,6vw,80px);padding-top:clamp(32px,4vw,52px);border-top:2px solid var(--navy-soft);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px clamp(24px,5vw,80px)}
+.next h2{font-size:28px}.next p{color:#e4e5f5}
+
+/* ---------- مجالات العمل ---------- */
+.intro{max-width:44em;margin-top:16px;color:var(--navy-soft)}
+.fields{margin-top:clamp(28px,4vw,52px)}
+.fields li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px clamp(24px,5vw,80px);padding-block:28px;border-top:2px solid var(--mist)}
+.fields h3{font-size:clamp(23px,2.5vw,29px)}
+
+/* ---------- الصور: كل صورة بعرض نسبتها فتتساوى الارتفاعات ---------- */
+.gal{margin-top:clamp(28px,4vw,48px);display:grid;gap:14px}
+.strip{display:flex;gap:14px}
+.shot{flex:var(--r) 1 0;aspect-ratio:var(--r);padding:0;border:0;background:none;cursor:zoom-in;border-radius:26px;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot:hover img{filter:brightness(1.08)}
+
+/* ---------- المشاريع ---------- */
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:16px clamp(24px,5vw,80px);padding-block:clamp(36px,4vw,56px);border-bottom:2px solid #d6d8ef}
+.proj:first-of-type{margin-top:clamp(12px,2vw,24px)}
+.proj:last-child{border-bottom:0;padding-bottom:0}
+.proj h3{font-size:clamp(26px,3vw,34px)}
+.sub{color:var(--navy-soft)}
+.big{margin-top:18px}
+.big b{display:block;font:800 clamp(44px,5vw,64px)/1.1 var(--head)}
+.big span{color:var(--navy-soft)}
+.meta{display:grid;gap:12px;margin-top:22px}
+.meta div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px}
+.meta dt{color:var(--navy-soft)}
+.proj .gal{grid-column:1/-1;margin-top:8px}
+dialog{border:0;padding:0;background:none;max-width:none;max-height:none;width:100%;height:100%}
+dialog[open]{display:grid;place-items:center}
+dialog::backdrop{background:rgb(24 25 58 / .94)}
+dialog img{max-width:calc(100vw - 32px);max-height:calc(100dvh - 170px);border-radius:22px}
+.ctl{position:fixed;inset-inline:0;bottom:14px;display:flex;justify-content:center;gap:12px}
+.ctl button{min-width:50px;height:50px;padding-inline:18px;border:0;border-radius:99px;background:#fff;color:var(--navy);font:500 16px var(--body);cursor:pointer}
+
+/* ---------- الإمكانات والتعاون ---------- */
+.cap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:36px clamp(24px,4vw,56px);margin-top:clamp(28px,4vw,52px)}
+.cap li{grid-column:span 2}.cap li:nth-child(n+4){grid-column:span 3}
+.cap p{margin-top:6px;max-width:34em}
+.coop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px)}
+.dots{display:grid;gap:16px;align-content:start}
+.dots li{display:grid;grid-template-columns:16px 1fr;gap:16px;font-size:18px}
+.dots li::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--navy);margin-top:.5em} /* رأس الشعار */
+
+/* ---------- التواصل ---------- */
+.end{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:center}
+.end>svg{width:min(100%,380px);margin-inline-start:auto;height:auto}
+.contact{display:grid;gap:22px;margin-top:32px}
+.contact dt{color:var(--lilac)}
+.contact dd{font:600 clamp(20px,2.5vw,29px)/1.4 var(--head);overflow-wrap:anywhere}
+.contact a{text-decoration-thickness:2px;text-underline-offset:8px;text-decoration-color:var(--navy-soft)}
+.contact a:hover{text-decoration-color:#fff}
+.foot{margin-top:56px;color:var(--lilac);font-size:15px}
+
+@media(max-width:940px){
+  .menu{display:grid}
+  .js .nav{display:none;position:absolute;top:100%;inset-inline:0;background:#fff;flex-direction:column;gap:0;padding:8px var(--gutter) 24px;box-shadow:0 24px 30px -18px rgb(36 37 83 / .3)}
+  .js .nav.open{display:flex}
+  .nav a{font-size:19px;padding-block:12px}
+  .lang{margin-inline-start:auto}
+  html:not(.js) .nav,html:not(.js) .menu{display:none}
+  .top .wrap{gap:12px}
+}
+@media(max-width:760px){
+  .hero .wrap,.about,.two,.next,.fields li,.coop,.end{grid-template-columns:minmax(0,1fr)}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cap li,.cap li:nth-child(n+4){grid-column:1/-1}
+  .gal,.strip{gap:10px}
+  .strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .shot{aspect-ratio:1;border-radius:20px}
+  .shot:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:16/10}
+  .proj{grid-template-columns:minmax(0,1fr)}
+  .meta div{grid-template-columns:minmax(0,1fr);gap:0}
+  .end>svg{margin-inline:auto;width:240px}
+}
+@media(max-width:400px){.brand svg:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(min-width:761px){.strip:has(.shot:nth-child(2):last-child){width:66%}}
