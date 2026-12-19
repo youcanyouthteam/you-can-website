@@ -21,4 +21,4 @@
 - [ ] مراجعة الفريق للترجمة الإنجليزية.
 - [ ] التأكد من توزيع صور «هم قادرون» وصور المعرض العام.
 - [ ] المبادرة التراثية بدون صور: أضفها عند توفرها.
-- [ ] بعد النشر: إضافة `og:url` و`og:image` (team.jpg) بالرابط النهائي، وملف `.nojekyll` فارغ.
+- [x] النشر: https://youcanyouthteam.github.io/you-can-website/ (GitHub Pages من `main`)، مع `og:url` و`og:image` و`.nojekyll`.
