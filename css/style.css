@@ -149,3 +149,38 @@ dialog img{max-width:calc(100vw - 32px);max-height:calc(100dvh - 170px);border-r
 @media(max-width:400px){.brand svg:last-child{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(min-width:761px){.strip:has(.shot:nth-child(2):last-child){width:66%}}
+
+/* ---------- إعلان الفيلم: بروجكتور رأسه دائرة الشعار يضيء الشاشة ---------- */
+.film{background:var(--navy);color:#fff;overflow:hidden}
+.film-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(48px,6vw,88px)}
+.film-txt{display:grid;gap:14px;justify-items:start}
+.kick{color:var(--lilac)}
+.film h2{font-size:clamp(44px,6vw,76px);line-height:1.1}
+.film .alt{font:600 clamp(20px,2.2vw,26px)/1.3 var(--head);color:var(--lilac);margin-top:-6px}
+.credit{color:var(--lilac)}
+.film-txt>p:not([class]){color:#e4e5f5;max-width:34em}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tags li{border:2px solid var(--navy-soft);border-radius:99px;padding:4px 16px;font-size:15px}
+.partner{font-weight:600}
+.btn.light{background:#fff;color:var(--navy);border-color:#fff;margin-top:6px}
+.btn.light:hover{background:var(--lilac);border-color:var(--lilac)}
+.stage{position:relative;aspect-ratio:4/3.4;width:100%}
+.screen{position:absolute;inset:0 4% auto;aspect-ratio:16/9;border-radius:18px;background:#34366e;display:grid;place-content:center;justify-items:center;gap:4px;color:#fff;
+  box-shadow:0 0 0 2px #4a4c86,0 0 90px rgb(255 255 255 / .18);animation:on 1.6s .9s both}
+.screen b{font:800 clamp(40px,6vw,80px)/1 var(--head);text-shadow:0 0 24px rgb(255 255 255 / .45)}
+.screen span{font:500 15px var(--body);letter-spacing:.3em;color:var(--lilac)}
+.beam{position:absolute;inset-inline:4%;top:61%;bottom:7%;clip-path:polygon(0 0,100% 0,53% 100%,47% 100%);
+  background:linear-gradient(to top,rgb(255 255 255 / .55),rgb(255 255 255 / .06));transform-origin:50% 100%;animation:grow .9s .4s both,hum 3.5s 2.5s ease-in-out infinite}
+.beam i{position:absolute;inset:0;background:radial-gradient(1.5px 1.5px at 20% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 60% 50%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 45% 75%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 75% 20%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 35% 60%,#fff 50%,transparent 51%);
+  background-size:120px 140px;opacity:.6;animation:dust 9s linear infinite}
+.lens{position:absolute;bottom:0;left:50%;width:15%;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:#fff;box-shadow:0 0 40px rgb(255 255 255 / .6);animation:in .4s both}
+@keyframes in{from{opacity:0;scale:.6}}
+@keyframes grow{from{transform:scaleY(0);opacity:0}}
+@keyframes on{0%{background:#1d1e44}30%{background:#34366e}38%{background:#24255a}50%,100%{background:#34366e}}
+@keyframes hum{50%{opacity:.8}}
+@keyframes dust{to{background-position:30px -140px,-20px -140px,10px -140px,-30px -140px,20px -140px}}
+@media(max-width:760px){.film-in{grid-template-columns:minmax(0,1fr)}.stage{max-width:420px;justify-self:center}}
+@media(prefers-reduced-motion:reduce){.screen,.beam,.beam i,.lens{animation:none}}
+.screen b,.screen span{animation:txt .9s 1.4s both}
+@keyframes txt{0%{opacity:0}40%{opacity:.7}50%{opacity:.25}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.screen b,.screen span{animation:none}}
