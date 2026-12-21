@@ -33,3 +33,35 @@ box.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') show(current + rtl);
   if (e.key === 'ArrowLeft') show(current - rtl);
 });
+
+// حركة الصفحة: يظهر كل عنصر عند الوصول إليه، والأرقام تعدّ تصاعدياً
+const sel = '.hero h1,.hero p,.hero .acts,.hero svg,.band h2,.intro,.prose>*,.facts>div,.group,.two>div,.next,.fields li,.proj>div,.shot,.cap li,.dots li,.contact>div,.end>svg,.foot';
+const items = [...document.querySelectorAll(sel)];
+items.forEach(el => {
+  const sibs = [...el.parentElement.children].filter(c => c.matches(sel));
+  el.style.setProperty('--d', Math.min(sibs.indexOf(el), 6) * 0.09 + 's');
+});
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function count(el) {
+  const m = el.textContent.match(/^(\+?)(\d+)(\+?)$/);
+  if (!m || still) return;
+  const end = +m[2], t0 = performance.now();
+  (function step(t) {
+    const k = Math.min((t - t0) / 1400, 1);
+    el.textContent = m[1] + Math.round(end * (1 - (1 - k) ** 3)) + m[3];
+    if (k < 1) requestAnimationFrame(step);
+  })(t0);
+}
+const seen = new IntersectionObserver(list => list.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll('.facts dt, .big bdi').forEach(count);
+  seen.unobserve(e.target);
+}), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+items.forEach(el => seen.observe(el));
+// آخر عناصر الصفحة (مثل سطر التذييل) قد لا تدخل منطقة الظهور أبداً: أظهر الباقي عند الوصول لنهاية الصفحة
+addEventListener('scroll', function end() {
+  if (innerHeight + scrollY < document.documentElement.scrollHeight - 2) return;
+  items.forEach(el => { el.classList.add('in'); seen.unobserve(el); });
+  removeEventListener('scroll', end);
+}, { passive: true });
